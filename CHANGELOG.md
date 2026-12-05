@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Retry switching AOD every second instead of every 2 seconds (still at most 60 seconds), matching the boot wait.
+
 ## 1.0
 
 - First release: true always-on display on the Edge 70 Pro outside India.

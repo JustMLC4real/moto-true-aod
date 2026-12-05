@@ -46,10 +46,10 @@ echo "Overlay active: config_dozeAlwaysOnDisplayAvailable = true"
 # so retry until the value reads back (at most 60 seconds).
 set_aod() {
     i=0
-    while [ "$i" -lt 30 ]; do
+    while [ "$i" -lt 60 ]; do
         settings put secure doze_always_on "$1" >/dev/null 2>&1
         [ "$(settings get secure doze_always_on 2>/dev/null)" = "$1" ] && return 0
-        sleep 2
+        sleep 1
         i=$((i + 1))
     done
     return 1

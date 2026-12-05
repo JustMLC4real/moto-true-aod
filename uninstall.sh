@@ -9,10 +9,10 @@
     done
     # The settings service can still refuse calls right after boot_completed.
     i=0
-    while [ "$i" -lt 30 ]; do
+    while [ "$i" -lt 60 ]; do
         settings put secure doze_always_on 0 >/dev/null 2>&1
         [ "$(settings get secure doze_always_on 2>/dev/null)" = 0 ] && break
-        sleep 2
+        sleep 1
         i=$((i + 1))
     done
 ) &
